@@ -3,7 +3,7 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-html,body {
+html,body{
   margin:0;
   padding:0;
   background:black;
@@ -11,16 +11,46 @@ html,body {
   height:100%;
   overflow:hidden;
 }
-video {
+video{
   width:100vw;
   height:100vh;
   object-fit:cover;
 }
+.tap{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-family:sans-serif;
+  opacity:.7;
+}
 </style>
 </head>
 <body>
-<video autoplay muted playsinline loop>
+
+<video id="v" autoplay muted playsinline>
   <source src="video.mp4" type="video/mp4">
 </video>
+
+<div class="tap">Tam ekran ve ses için dokun</div>
+
+<script>
+const v = document.getElementById("v");
+
+v.addEventListener("click", () => {
+  v.muted = false;
+  v.volume = 1.0;
+
+  if (v.requestFullscreen) {
+    v.requestFullscreen();
+  } else if (v.webkitEnterFullscreen) {
+    v.webkitEnterFullscreen(); // iOS
+  }
+
+  document.querySelector(".tap").style.display="none";
+});
+</script>
+
 </body>
 </html>
